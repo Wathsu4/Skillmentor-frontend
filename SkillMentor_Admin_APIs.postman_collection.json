@@ -1,0 +1,205 @@
+{
+  "info": {
+    "name": "SkillMentor Admin APIs - MVP",
+    "description": "Complete admin API collection for SkillMentor peer tutoring platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api/v1/academic"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Create Classes",
+      "item": [
+        {
+          "name": "Create A/L Chemistry Class",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"A/L Chemistry\",\n  \"enrolled_student_count\": 25\n}"
+            },
+            "url": "{{baseUrl}}/classroom"
+          }
+        },
+        {
+          "name": "Create A/L Biology Class",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"A/L Biology\",\n  \"enrolled_student_count\": 30\n}"
+            },
+            "url": "{{baseUrl}}/classroom"
+          }
+        },
+        {
+          "name": "Get All Classes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/classrooms"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Create Mentors",
+      "item": [
+        {
+          "name": "Create Chemistry Mentor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Dr. Sunil\",\n  \"last_name\": \"Perera\",\n  \"email\": \"sunil.perera@example.com\",\n  \"phone_number\": \"+94771234567\",\n  \"address\": \"Colombo, Sri Lanka\",\n  \"title\": \"Dr.\",\n  \"profession\": \"Chemistry Teacher\",\n  \"session_fee\": 2000,\n  \"subject\": \"A/L Chemistry\",\n  \"qualification\": \"PhD in Chemistry, University of Colombo\"\n}"
+            },
+            "url": "{{baseUrl}}/mentor"
+          }
+        },
+        {
+          "name": "Create Biology Mentor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Ms. Priya\",\n  \"last_name\": \"Silva\",\n  \"email\": \"priya.silva@example.com\",\n  \"phone_number\": \"+94771234568\",\n  \"address\": \"Kandy, Sri Lanka\",\n  \"title\": \"Ms.\",\n  \"profession\": \"Biology Teacher\",\n  \"session_fee\": 1800,\n  \"subject\": \"A/L Biology\",\n  \"qualification\": \"MSc in Biology, University of Peradeniya\"\n}"
+            },
+            "url": "{{baseUrl}}/mentor"
+          }
+        },
+        {
+          "name": "Get All Mentors",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/mentors"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Monitor Bookings",
+      "item": [
+        {
+          "name": "Get All Sessions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/sessions"
+          }
+        },
+        {
+          "name": "Get Pending Sessions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/sessions?status=PENDING"
+          }
+        },
+        {
+          "name": "Get All Students",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Approve & Complete Sessions",
+      "item": [
+        {
+          "name": "Approve Session (PENDING → ACCEPTED)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": 1,\n  \"status\": \"ACCEPTED\",\n  \"admin_notes\": \"Payment verified by admin, session approved\",\n  \"updated_at\": \"2025-08-03T12:00:00Z\"\n}"
+            },
+            "url": "{{baseUrl}}/session"
+          }
+        },
+        {
+          "name": "Complete Session (ACCEPTED → COMPLETED)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": 1,\n  \"status\": \"COMPLETED\",\n  \"admin_notes\": \"Session completed successfully\",\n  \"updated_at\": \"2025-08-03T14:00:00Z\"\n}"
+            },
+            "url": "{{baseUrl}}/session"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Alternative Endpoint Patterns",
+      "item": [
+        {
+          "name": "Test /students endpoint",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/v1/students"
+          }
+        },
+        {
+          "name": "Test /mentors endpoint",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/v1/mentors"
+          }
+        },
+        {
+          "name": "Test /classrooms endpoint",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/v1/classrooms"
+          }
+        },
+        {
+          "name": "Test /sessions endpoint",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/v1/sessions"
+          }
+        }
+      ]
+    }
+  ]
+}

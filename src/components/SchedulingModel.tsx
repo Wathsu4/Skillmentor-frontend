@@ -45,14 +45,13 @@ export function SchedulingModal({
         Number.parseInt(hours),
         Number.parseInt(minutes)
       );
-
       const sessionId = `${mentor.id}-${Date.now()}`;
       const searchParams = new URLSearchParams({
         date: sessionDateTime.toISOString(),
-        courseTitle: mentor.courseTitle,
-        mentorName: mentor.mentorName,
+        courseTitle: mentor.specialization,
+        mentorName: mentor.name,
         mentorId: mentor.id,
-        mentorImg: mentor.mentorImageUrl,
+        mentorImg: mentor.imageUrl,
       });
       navigate(`/payment/${sessionId}?${searchParams.toString()}`);
     }
@@ -62,10 +61,9 @@ export function SchedulingModal({
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
         <DialogHeader className="flex flex-row items-center justify-center space-y-0">
-          <DialogTitle>Schedule this session</DialogTitle>
+          <DialogTitle>Schedule this session</DialogTitle>{" "}
           <DialogDescription className="sr-only">
-            Pick a date and time for your mentoring session with{" "}
-            {mentor.mentorName}.
+            Pick a date and time for your mentoring session with {mentor.name}.
           </DialogDescription>
         </DialogHeader>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

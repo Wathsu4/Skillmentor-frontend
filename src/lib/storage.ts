@@ -1,5 +1,15 @@
-import type { User, Course } from "./types";
-import { MOCK_USER, MOCK_ENROLLED_COURSES } from "./mockData";
+import type { User, Course, Student } from "./types";
+
+// Mock data for compatibility
+const MOCK_USER: User = {
+  id: "student-1",
+  name: "John Doe",
+  email: "john.doe@email.com",
+  sessions: [],
+  enrolledCourses: [],
+};
+
+const MOCK_ENROLLED_COURSES: Course[] = [];
 
 export class StorageService {
   private static instance: StorageService;
@@ -73,3 +83,17 @@ export class StorageService {
 }
 
 export const storage = StorageService.getInstance();
+
+// Helper functions for AuthContext compatibility
+export function getStoredUser(): Student | null {
+  const stored = localStorage.getItem("auth_user");
+  return stored ? JSON.parse(stored) : null;
+}
+
+export function storeUser(user: Student): void {
+  localStorage.setItem("auth_user", JSON.stringify(user));
+}
+
+export function clearStoredUser(): void {
+  localStorage.removeItem("auth_user");
+}
